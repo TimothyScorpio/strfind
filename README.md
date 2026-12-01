@@ -11,7 +11,7 @@
 **免费安装（Microsoft Store）：** <https://apps.microsoft.com/detail/9N2XGVVGPPVW>
 （或在 Store 中搜索 “StrFind”；也可粘贴 `ms-windows-store://pdp/?ProductId=9N2XGVVGPPVW` 到浏览器地址栏直达）
 
-![StrFind 主界面：字符串搜索结果、匹配位置与上下文预览](site/screenshots/01-results.png)
+![StrFind 主界面：字符串搜索结果、匹配位置与上下文预览](screenshots/01-results.png)
 
 ## 功能特性
 
@@ -53,7 +53,7 @@ python -m strfind --cli --root . --query "class\s+Foo" --regex --include "*.py,*
 
 ## 隐私
 
-只在你选择的目录中读取文件；应用不联网、不收集遥测、不要求登录；设置只保存在本机。完整说明见[隐私政策](site/privacy.html)。
+只在你选择的目录中读取文件；应用不联网、不收集遥测、不要求登录；设置只保存在本机。完整说明见[隐私政策](privacy.html)。
 
 ## 许可证
 
