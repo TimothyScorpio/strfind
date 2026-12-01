@@ -1,0 +1,15 @@
+{
+  "index": {
+    "root": "~/AuroraNotes",
+    "exclude": [".git", "node_modules", ".obsidian"],
+    "batch_size": 100000
+  },
+  "cache": {
+    "capacity": 128,
+    "ttl_seconds": 300
+  },
+  "ui": {
+    "theme": "system",
+    "page_size": 50
+  }
+}

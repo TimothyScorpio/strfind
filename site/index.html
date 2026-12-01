@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StrFind — 字符串搜索与字符串查找工具 | Windows 离线文件内容搜索</title>
+<meta name="description" content="StrFind 是一款免费的 Windows 字符串搜索与字符串查找工具：按文件汇总匹配数量、预览匹配处上下文、右键用 VS Code 等编辑器打开并定位到行。支持正则表达式、全词、大小写与文件过滤，自动识别 UTF-8/GBK 编码，纯本地运行，无广告。">
+<meta name="keywords" content="字符串搜索,字符串查找,文本查找,文件搜索,代码搜索,正则表达式,grep,Windows,离线,免费">
+<link rel="canonical" href="https://TimothyScorpio.github.io/strfind/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StrFind">
+<meta property="og:title" content="StrFind — 字符串搜索与字符串查找工具">
+<meta property="og:description" content="按文件汇总匹配数量，预览匹配处上下文，右键用常用编辑器打开并定位到行。支持正则、全词、大小写与文件过滤，纯本地运行，免费无广告。">
+<meta property="og:url" content="https://TimothyScorpio.github.io/strfind/">
+<meta property="og:image" content="https://TimothyScorpio.github.io/strfind/screenshots/01-results.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%94%8D%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "StrFind",
+  "operatingSystem": "Windows 10, Windows 11",
+  "applicationCategory": "UtilityApplication",
+  "softwareVersion": "1.0.1",
+  "description": "字符串搜索与字符串查找工具：在文件夹中按文件汇总匹配数量，预览匹配处上下文，右键用常用编辑器打开并定位到行。支持正则、全词、大小写与文件过滤，纯本地运行，免费无广告。",
+  "inLanguage": ["zh-CN", "en-US", "ja-JP", "ko-KR", "zh-TW"],
+  "url": "https://apps.microsoft.com/detail/9N2XGVVGPPVW",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "什么是字符串搜索 / 字符串查找工具？",
+      "acceptedAnswer": { "@type": "Answer", "text": "指在文件夹的全部文件内容中查找指定字符串的工具。StrFind 会按文件汇总匹配数量与命中行数，列出每个匹配位置的行号和内容，并预览匹配处上下 N 行，适合在源码、文档、日志目录里快速定位关键词。" } },
+    { "@type": "Question", "name": "支持哪些文件编码？中文内容会乱码吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "StrFind 自动识别 UTF-8（含 BOM）、UTF-16/32、GBK / GB2312 / GB18030 等常见编码，中文与中英混排内容搜索不乱码。" } },
+    { "@type": "Question", "name": "支持正则表达式吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "支持。默认按字面量匹配，勾选「正则」后按正则表达式解析；同时支持全词匹配与区分大小写匹配，并可按通配符仅包含或排除文件。" } },
+    { "@type": "Question", "name": "会把我的文件上传到服务器吗？",
+      "acceptedAnswer": { "@type": "Answer", "text": "不会。StrFind 纯本地运行：不联网、不收集遥测、不要求登录，所有搜索都在你的电脑上完成，文件名和文件内容不会发送到任何服务器。" } }
+  ]
+}
+</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff; --fg: #1f2328; --muted: #656d76; --card: #f6f8fa;
+    --line: #d8dee4; --accent: #0b6bcb; --accent-fg: #ffffff; --hl: #fff3a3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d1117; --fg: #e6edf3; --muted: #8b949e; --card: #161b22; --line: #30363d; --accent: #4493f8; --accent-fg: #0d1117; --hl: #4a4117; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: system-ui, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 1rem; height: 3.5rem; }
+  .logo { font-weight: 700; font-size: 1.05rem; text-decoration: none; color: var(--fg); }
+  nav { margin-left: auto; display: flex; gap: 1rem; }
+  nav a { color: var(--muted); text-decoration: none; }
+  nav a:hover { color: var(--fg); }
+  .btn {
+    display: inline-block; background: var(--accent); color: var(--accent-fg);
+    padding: .55rem 1.1rem; border-radius: 8px; text-decoration: none; font-weight: 600;
+  }
+  .hero { padding: 3rem 0 1rem; text-align: center; }
+  .hero h1 { font-size: clamp(1.6rem, 4vw, 2.4rem); margin: 0 0 .5rem; }
+  .hero h1 mark { background: linear-gradient(transparent 62%, var(--hl) 0); color: inherit; }
+  .hero p { color: var(--muted); max-width: 46rem; margin: .5rem auto 1.4rem; }
+  .cta { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  .cta .store { font-size: 1.05rem; padding: .7rem 1.5rem; }
+  .cta .ghost { display: inline-block; padding: .7rem 1.2rem; border: 1px solid var(--line); border-radius: 8px; color: var(--fg); text-decoration: none; }
+  .shot { margin: 2rem 0; }
+  .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+  h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .9rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: .9rem 1.1rem; }
+  .card b { display: block; margin-bottom: .25rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+  .shots figcaption { color: var(--muted); font-size: .9rem; margin-top: .4rem; }
+  details { border: 1px solid var(--line); border-radius: 8px; padding: .7rem 1rem; margin: .6rem 0; background: var(--card); }
+  summary { font-weight: 600; cursor: pointer; }
+  .cta-final { text-align: center; padding: 2.5rem 0 3rem; }
+  footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2.4rem; color: var(--muted); font-size: .9rem; }
+  footer a { color: var(--muted); }
+  .meta-desc { color: var(--muted); max-width: 52rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#">🔍 StrFind</a>
+    <nav>
+      <a href="#features">功能</a>
+      <a href="#shots">截图</a>
+      <a href="#faq">常见问题</a>
+      <a href="https://github.com/TimothyScorpio/strfind" title="GitHub 仓库">GitHub</a>
+    </nav>
+    <a class="btn" href="https://apps.microsoft.com/detail/9N2XGVVGPPVW">免费下载</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Windows 下的<mark>字符串搜索</mark>与<mark>字符串查找</mark>工具</h1>
+    <p>指定目录，输入字符串，立即看到<strong>每个文件的匹配数量</strong>、每个匹配位置的<strong>行号与内容</strong>，以及<strong>匹配处上下 N 行预览</strong>；右键用 VS Code、Notepad++ 等编辑器打开并直接定位到行。纯本地运行，不联网、无广告。</p>
+    <div class="cta">
+      <a class="btn store" href="https://apps.microsoft.com/detail/9N2XGVVGPPVW">从 Microsoft Store 免费安装</a>
+      <a class="ghost" href="ms-windows-store://pdp/?ProductId=9N2XGVVGPPVW">打开本机 Microsoft Store</a>
+    </div>
+  </section>
+
+  <section class="shot">
+    <img src="screenshots/01-results.png" alt="StrFind 主界面：左侧按文件统计匹配数量，右侧列出匹配位置，下方预览上下文并高亮命中内容" loading="lazy">
+  </section>
+
+  <h2 id="features">主要功能</h2>
+  <div class="grid">
+    <div class="card"><b>按文件汇总</b><p>匹配数量与命中行数一目了然，快速判断哪个文件最相关，再决定读哪个。</p></div>
+    <div class="card"><b>上下文预览</b><p>匹配处上下 N 行（默认 ±10，可调 0–200），命中内容高亮，行号与编辑器一致。</p></div>
+    <div class="card"><b>右键打开并定位到行</b><p>自动发现本机编辑器：VS Code、Notepad++、Sublime Text、gVim、EmEditor、IDEA 等，右键直接打开命中文件并跳到第 N 行。</p></div>
+    <div class="card"><b>正则 / 全词 / 大小写</b><p>默认字面量匹配；勾选「正则」使用正则表达式；另有全词匹配与区分大小写匹配。</p></div>
+    <div class="card"><b>编码自动识别</b><p>UTF-8、UTF-16/32、GBK / GB2312 / GB18030 自动识别，中文与老文档搜索不乱码。</p></div>
+    <div class="card"><b>文件过滤与性能</b><p>仅包含 / 排除（通配符），跳过二进制与超大文件；多线程扫描、流式出结果、可随时停止；约 5 万文件 / 1.5 GB 全量扫描约 50 秒。</p></div>
+    <div class="card"><b>命令行模式</b><p><code>strfind-cli.exe --cli --root DIR --query STR [--regex] [--json]</code>，脚本与 CI 友好。</p></div>
+    <div class="card"><b>5 种界面语言</b><p>简体中文 / English / 日本語 / 한국어 / 繁體中文，菜单内即时切换。</p></div>
+  </div>
+
+  <h2 id="shots">界面截图</h2>
+  <div class="shots">
+    <figure><img src="screenshots/01-results.png" alt="字符串搜索结果与上下文预览" loading="lazy"><figcaption>按文件统计匹配数量，右侧预览匹配处上下文</figcaption></figure>
+    <figure><img src="screenshots/02-code-search.png" alt="代码搜索：中文内容与 UTF-8 编码支持" loading="lazy"><figcaption>中文内容与 UTF-8 编码同样支持，匹配处高亮</figcaption></figure>
+    <figure><img src="screenshots/03-regex.png" alt="正则表达式匹配" loading="lazy"><figcaption>勾选「正则」即可使用正则表达式精确匹配</figcaption></figure>
+    <figure><img src="screenshots/04-file-filters.png" alt="文件过滤：仅包含 Markdown 文件" loading="lazy"><figcaption>用「仅包含」规则把搜索范围缩小到 Markdown 文件</figcaption></figure>
+  </div>
+
+  <h2 id="faq">常见问题</h2>
+  <details open>
+    <summary>什么是字符串搜索 / 字符串查找工具？</summary>
+    <p class="meta-desc">指在文件夹的全部文件内容中查找指定字符串的工具。StrFind 会按文件汇总匹配数量与命中行数，列出每个匹配位置的行号和内容，并预览匹配处上下 N 行，适合在源码、文档、日志目录里快速定位关键词，也可以当作不联网的 grep 前端使用。</p>
+  </details>
+  <details>
+    <summary>支持哪些文件编码？中文内容会乱码吗？</summary>
+    <p class="meta-desc">自动识别 UTF-8（含 BOM）、UTF-16/32、GBK / GB2312 / GB18030 等常见编码，中文与中英混排内容搜索不乱码。</p>
+  </details>
+  <details>
+    <summary>支持正则表达式吗？</summary>
+    <p class="meta-desc">支持。默认按字面量匹配，勾选「正则」后按正则表达式解析；同时支持全词匹配与区分大小写匹配，并可按通配符仅包含或排除文件。</p>
+  </details>
+  <details>
+    <summary>会把我的文件上传到服务器吗？</summary>
+    <p class="meta-desc">不会。StrFind 纯本地运行：不联网、不收集遥测、不要求登录，所有搜索都在你的电脑上完成。详见<a href="privacy.html">隐私政策</a>。</p>
+  </details>
+
+  <section class="cta-final">
+    <a class="btn store" href="https://apps.microsoft.com/detail/9N2XGVVGPPVW">从 Microsoft Store 免费安装 StrFind</a>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    StrFind © 2026 Timscorpio ·
+    <a href="https://apps.microsoft.com/detail/9N2XGVVGPPVW">Microsoft Store 页面</a> ·
+    <a href="https://github.com/TimothyScorpio/strfind">GitHub 仓库</a> ·
+    <a href="privacy.html">隐私政策</a>
+  </div>
+</footer>
+</body>
+</html>

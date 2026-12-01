@@ -1,0 +1,11 @@
+Capability: runFullTrust
+
+StrFind is a packaged classic Win32 desktop application. This capability is required for its two primary functions:
+
+1. Reading files in folders selected by the user. The app enumerates a user-selected directory tree and reads file contents to count matches and render a context preview. The folder can be on any drive or a UNC path; AppContainer file access cannot provide this unrestricted, user-driven read access.
+
+2. Launching the editor selected by the user. After a search, the user right-clicks a result and picks an installed editor (VS Code, Notepad++, Visual Studio, etc.). The app starts that external desktop program with the file path and, where supported, the matching line number. AppContainer cannot launch arbitrary external desktop programs.
+
+The app runs asInvoker. It does not request administrator elevation, install drivers or services, download or execute remote code, or collect telemetry. No other restricted capability is used.
+
+Test steps: launch StrFind, search a small folder such as C:\Windows\System32\drivers\etc for "the", click a result, then right-click it and choose Open with -> Notepad.
